@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trash bag image">
+  <defs>
+    <linearGradient id="bagGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242424" />
+      <stop offset="100%" stop-color="#0d0d0d" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="64" fill="#fff" opacity="0" />
+  <path d="M160 160c0-44 36-80 80-80h32c44 0 80 36 80 80v56h88c14 0 26 12 26 26v184c0 30-24 54-54 54H132c-30 0-54-24-54-54V242c0-14 12-26 26-26h88v-56z" fill="url(#bagGradient)" stroke="#111" stroke-width="16"/>
+  <path d="M176 216c0-38 30-68 68-68h24c38 0 68 30 68 68v24H176v-24z" fill="#181818" opacity="0.95"/>
+  <path d="M206 126c0-26 20-46 46-46s46 20 46 46" fill="none" stroke="#4d4d4d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M174 268c16 22 42 36 72 36s56-14 72-36" fill="none" stroke="#606060" stroke-width="14" stroke-linecap="round"/>
+</svg>

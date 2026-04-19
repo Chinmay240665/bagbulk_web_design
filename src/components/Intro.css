@@ -1,0 +1,244 @@
+/* ── Intro Overlay ───────────────────────────── */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #06050F;
+  pointer-events: none;
+}
+
+/* ── Background gradient that shifts dark → light ── */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(124, 58, 237, 0.18) 0%,
+    rgba(59, 130, 246, 0.10) 40%,
+    transparent 70%
+  );
+  opacity: 1; /* Managed by GSAP */
+}
+
+/* ── Noise texture overlay ── */
+.intro-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none;
+}
+
+/* ── Glass shapes ── */
+.intro-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-shape {
+  position: absolute;
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0; /* Managed by GSAP */
+  will-change: transform, opacity, border-radius;
+}
+
+.intro-shape-1 {
+  width: 520px;
+  height: 520px;
+  top: -80px;
+  left: -120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(124, 58, 237, 0.22),
+    rgba(59, 130, 246, 0.10) 50%,
+    transparent 80%
+  );
+  border-color: rgba(167, 139, 250, 0.15);
+}
+
+.intro-shape-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -60px;
+  right: -80px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 60% 60%,
+    rgba(59, 130, 246, 0.2),
+    rgba(124, 58, 237, 0.08) 50%,
+    transparent 80%
+  );
+  border-color: rgba(147, 197, 253, 0.12);
+}
+
+.intro-shape-3 {
+  width: 180px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translate(-280px, -60px) rotate(-12deg);
+  border-radius: 80px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.15),
+    rgba(59, 130, 246, 0.08)
+  );
+  border-color: rgba(167, 139, 250, 0.2);
+}
+
+.intro-shape-4 {
+  width: 160px;
+  height: 260px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translate(200px, 40px) rotate(8deg);
+  border-radius: 80px;
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.15),
+    rgba(124, 58, 237, 0.08)
+  );
+  border-color: rgba(147, 197, 253, 0.2);
+}
+
+.intro-shape-5 {
+  width: 120px;
+  height: 120px;
+  top: 18%;
+  right: 22%;
+  border-radius: 50%;
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+.intro-shape-6 {
+  width: 90px;
+  height: 160px;
+  bottom: 22%;
+  left: 20%;
+  border-radius: 100px;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(147, 197, 253, 0.2);
+}
+
+/* ── Center text ── */
+.intro-text {
+  position: absolute; /* Changed from relative to allow absolute centering */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.intro-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(167, 139, 250, 0.8);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.intro-headline {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(16px);
+  text-shadow: 0 0 60px rgba(124, 58, 237, 0.4);
+}
+
+.intro-headline em {
+  font-style: normal;
+  font-weight: 600;
+  background: linear-gradient(135deg, #A78BFA, #93C5FD);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.intro-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ── Progress bar ── */
+.intro-progress {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+}
+.intro-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7C3AED, #3B82F6);
+  border-radius: 2px;
+}
+
+/* ── Center Logo Focus (New) ── */
+.intro-logo-focus {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -50px;
+  margin-top: -50px;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.6)) drop-shadow(0 0 80px rgba(59, 130, 246, 0.4));
+  opacity: 0; /* Managed by GSAP */
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.intro-logo-focus svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Particles */
+.intro-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(167, 139, 250, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}

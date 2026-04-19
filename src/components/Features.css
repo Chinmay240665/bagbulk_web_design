@@ -1,0 +1,204 @@
+/* ── Features ────────────────────────────────── */
+.features {
+  background: white;
+  overflow: hidden;
+}
+
+.features-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+/* Left side */
+.features-text {
+  max-width: 480px;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* ── Typewriter Element ── */
+.typewriter-container {
+  margin-top: 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.typewriter-prefix {
+  color: var(--text-secondary);
+}
+
+.typewriter-text {
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.typewriter-cursor {
+  color: var(--purple);
+  font-weight: 700;
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.feature-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px;
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease; /* Avoid 'all' to prevent fighting GSAP's opacity animation */
+  cursor: default;
+}
+
+.feature-item:hover {
+  transform: translateX(6px);
+  border-color: rgba(124,58,237,0.15);
+  background: rgba(124,58,237,0.02);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(124,58,237,0.25);
+}
+
+.feature-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.feature-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Right side — visual card stack */
+.features-visual {
+  position: relative;
+  height: 520px;
+}
+
+.fv-card {
+  position: absolute;
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  border: 1px solid rgba(124,58,237,0.08);
+  overflow: hidden;
+}
+
+.fv-card-main {
+  width: 300px;
+  height: 380px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  background: var(--gradient);
+  color: white;
+  padding: 28px;
+}
+
+.fv-card-main-img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fv-card-main-img img {
+  max-height: 180px;
+  object-fit: contain;
+  filter: brightness(1.05);
+}
+
+.fv-card-main-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.fv-card-main-sub {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.fv-card-mini {
+  width: 200px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fv-mini-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.fv-mini-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.fv-mini-key {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.fv-card-a {
+  top: 20px;
+  right: 0;
+  animation: floatCard1 5s ease-in-out infinite;
+}
+.fv-card-b {
+  bottom: 30px;
+  left: 0;
+  animation: floatCard2 5.5s ease-in-out infinite;
+}
+
+@media (max-width: 960px) {
+  .features-inner { grid-template-columns: 1fr; }
+  .features-visual { display: none; }
+  .features-text { max-width: 100%; }
+}
